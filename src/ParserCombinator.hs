@@ -1,5 +1,5 @@
--- # Parser
--- 字句解析
+-- # ParserCombinator
+-- 構文解析結合子
 {-# LANGUAGE GHC2024 #-}
 {-# LANGUAGE ImplicitParams #-}
 {-# LANGUAGE ImportQualifiedPost #-}
@@ -10,12 +10,11 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE OverloadedRecordDot, NoFieldSelectors, DuplicateRecordFields #-}
 
-module Parser
-    ( 
+module ParserCombinator
+    ( Parser (..)
     ) where
 
 import Control.Arrow
-import Control.Monad.State
 
 {- $setup
 >>> :set -XOverloadedStrings
@@ -35,12 +34,11 @@ instance Applicative (Parser tok) where
     pure x = Parser $ \ s -> [(x, s)]
     (<*>) :: Parser tok (a -> b) -> Parser tok a -> Parser tok b
     f <*> x = Parser $ \ s ->
-        [ (f' x', s'') | (f', s') <- f.runParser s
-                       , (x',s'') <- x.runParser s' ]
+        f.runParser s  >>= \ (f',s')  ->
+        x.runParser s' >>= \ (x',s'') ->
+        pure (f' x', s'')
             
 instance Monad (Parser tok) where
     (>>=) :: Parser tok a -> (a -> Parser tok b) -> Parser tok b
     x >>= f = Parser $ \ s ->
-        [ (y', s'') | (x',s')  <- x.runParser s
-                    , (y',s'') <- (f x').runParser s' ]
-        
+        x.runParser s >>= \ (x',s') -> (f x').runParser s'
