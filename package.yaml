@@ -76,6 +76,14 @@ library:
   source-dirs:            src
 
 executables:
+  ex403:
+    main:               Main.hs
+    source-dirs:        app/ex403
+    ghc-options:
+    - -rtsopts
+    dependencies:
+    - ao-compiler
+
   alexer:
     main:               Main.hs
     source-dirs:        app/alexer

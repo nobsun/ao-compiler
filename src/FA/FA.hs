@@ -73,7 +73,7 @@ toDFA nfa = let { ?nfa = nfa } in
                 phi a qs = bool (a `S.union` qs) a (S.null (S.intersection nfa.nFs qs))
         } 
     in  DFA { dQQs = qqs
-            , dΣ   = nfa.nΣ
+            , dΣ   = S.delete ε nfa.nΣ
             , dΔ   = δδ
             , dQs₀ = aa
             , dFs  = ff
@@ -151,6 +151,17 @@ sampleNFA = NFA
     , nFs = S.fromList [6]
     }
 
+sampleNFA2 :: NFA
+sampleNFA2 = NFA
+    { nQs = S.fromList [0,1,2]
+    , nΣ  = S.fromList ["a"]
+    , nδ  = M.fromList [(0, M.fromList [(ε, S.fromList [1])])
+                       ,(1, M.fromList [("a", S.fromList [2])])
+                       ]
+    , nq₀ = 0
+    , nFs = S.fromList [2]
+    }
+
 {-
 toDFA sampleNFA → 
 
@@ -164,6 +175,20 @@ DFA {dQQs  = fromList [fromList [0],fromList [1,2,4],fromList [2,3,4],fromList [
     , dQs₀ = fromList [0]
     , dFs  = fromList [2,3,4,6]}
 -}
+{-
+>>> toDFA sampleNFA
+DFA {dQQs = fromList [fromList [0],fromList [1,2,4],fromList [2,3,4],fromList [2,3,4,5],fromList [2,3,4,6]], dΣ = fromList ["a","b"], dΔ = fromList [(fromList [0],fromList [("a",fromList [1,2,4])]),(fromList [1,2,4],fromList [("a",fromList [2,3,4,5]),("b",fromList [2,3,4])]),(fromList [2,3,4],fromList [("a",fromList [2,3,4,5]),("b",fromList [2,3,4])]),(fromList [2,3,4,5],fromList [("a",fromList [2,3,4,5]),("b",fromList [2,3,4,6])]),(fromList [2,3,4,6],fromList [("a",fromList [2,3,4,5]),("b",fromList [2,3,4])])], dQs₀ = fromList [0], dFs = fromList [2,3,4,6]}
+
+
+
+
+
+
+
+
+DFA {dQQs = fromList [fromList [0,1]], dΣ = fromList ["a"], dΔ = fromList [(fromList [0,1],fromList [])], dQs₀ = fromList [0,1], dFs = fromList []}
+-}
+
 
 {- debug print -}
 _trace :: String -> a -> a
@@ -172,4 +197,3 @@ _trace | _DEBUG    = Debug.trace
 
 _tracing :: Show a => a -> a
 _tracing = _trace . show <*> id
-

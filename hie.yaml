@@ -27,6 +27,12 @@ cradle:
     - path: "./app/chap3/Paths_ao_compiler.hs"
       component: "ao-compiler:exe:chap3"
 
+    - path: "./app/ex403/Main.hs"
+      component: "ao-compiler:exe:ex403"
+
+    - path: "./app/ex403/Paths_ao_compiler.hs"
+      component: "ao-compiler:exe:ex403"
+
     - path: "./app/lexer/Main.hs"
       component: "ao-compiler:exe:lexer"
 

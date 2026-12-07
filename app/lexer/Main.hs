@@ -7,13 +7,13 @@ module Main
     ) where
 
 import System.Environment
-import Lexer.Simple
+import Lexer.Ex402
 
 main :: IO ()
 main =  getArgs 
     >>= phi
-    >>= mapM_ print . init . simpleLexer
+    >>= mapM_ print . simpleLexer
     where
         phi = \ case
-            []  -> getContents
+            []  -> getLine
             a:_ -> readFile a
